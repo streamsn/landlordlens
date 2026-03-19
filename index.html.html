@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LandlordLens — Know Your Rights Before You Sign</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0A1628;--navy2:#0F1F3D;--card:#0D1B35;--card2:#0F2040;
+  --blue:#2563EB;--blue-light:#3B82F6;--blue-glow:#60A5FA;
+  --white:#FFFFFF;--text:#E2E8F0;--muted:rgba(255,255,255,0.45);--hint:rgba(255,255,255,0.18);
+  --border:rgba(96,165,250,0.15);--border2:rgba(96,165,250,0.25);
+  --red-bg:rgba(239,68,68,0.15);--red-text:#FCA5A5;
+  --yellow-bg:rgba(245,158,11,0.15);--yellow-text:#FCD34D;
+  --green:#22C55E;--green-bg:rgba(34,197,94,0.15);--green-text:#86EFAC;
+  --font:'Sora',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--navy);color:var(--text);overflow-x:hidden}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(1.4)}}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes modalIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem;background:rgba(10,22,40,0.97);position:sticky;top:0;z-index:200;border-bottom:1px solid var(--border)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--white)}
+.logo-mark{width:34px;height:34px;background:linear-gradient(135deg,var(--blue-light),var(--blue-glow));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:13px;font-weight:500;cursor:pointer;transition:color 0.2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{display:flex;gap:10px}
+.btn-ghost{background:transparent;border:1px solid var(--hint);color:rgba(255,255,255,0.7);padding:0.45rem 1.1rem;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font);transition:all 0.2s}
+.btn-ghost:hover{border-color:var(--blue-glow);color:var(--white)}
+.btn-nav{background:var(--blue-light);color:white;border:none;padding:0.5rem 1.25rem;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font);transition:all 0.2s;box-shadow:0 0 18px rgba(59,130,246,0.35)}
+.btn-nav:hover{background:var(--blue)}
+
+/* HERO */
+.hero{background:var(--navy);padding:5.5rem 2.5rem 4rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-30%;left:50%;transform:translateX(-50%);width:900px;height:900px;background:radial-gradient(circle,rgba(37,99,235,0.2) 0%,transparent 68%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(59,130,246,0.12);border:1px solid var(--border2);color:var(--blue-glow);font-size:12px;font-weight:600;padding:5px 14px;border-radius:20px;margin-bottom:1.5rem;letter-spacing:0.05em}
+.badge-dot{width:6px;height:6px;background:var(--blue-glow);border-radius:50%;animation:pulse 2s infinite}
+.hero h1{font-family:'Crimson Pro',serif;font-size:clamp(2.6rem,5.5vw,4.2rem);color:var(--white);line-height:1.12;margin-bottom:1.25rem;font-weight:600;max-width:780px;margin-left:auto;margin-right:auto}
+.hero h1 em{color:var(--blue-glow);font-style:italic}
+.hero-sub{color:var(--muted);font-size:15px;max-width:520px;margin:0 auto 2.25rem;line-height:1.75}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem}
+.btn-hero{background:var(--blue-light);color:white;border:none;padding:0.8rem 2.2rem;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:var(--font);box-shadow:0 0 32px rgba(59,130,246,0.5);transition:all 0.2s}
+.btn-hero:hover{transform:translateY(-1px);box-shadow:0 0 44px rgba(59,130,246,0.7);background:var(--blue)}
+.btn-outline{background:transparent;border:1px solid var(--hint);color:rgba(255,255,255,0.75);padding:0.8rem 2.2rem;border-radius:10px;font-size:15px;font-weight:500;cursor:pointer;font-family:var(--font);transition:all 0.2s}
+.btn-outline:hover{border-color:var(--blue-glow);color:var(--white)}
+.trust{display:flex;align-items:center;justify-content:center;gap:2rem;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}
+.trust-check{color:var(--green)}
+
+/* WBAR */
+.wbar{background:rgba(59,130,246,0.07);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1rem 2.5rem;display:flex;align-items:center;justify-content:center;gap:1.5rem;flex-wrap:wrap}
+.wbar-text{font-size:14px;color:var(--muted)}
+.wbar-text strong{color:var(--white)}
+.btn-wbar{background:var(--blue-light);color:white;border:none;padding:0.55rem 1.5rem;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font);transition:all 0.2s}
+.btn-wbar:hover{background:var(--blue)}
+
+/* STATS */
+.stats{background:rgba(15,31,61,0.8);border-bottom:1px solid var(--border);padding:1.75rem 2.5rem;display:flex;justify-content:center}
+.stat{text-align:center;padding:0 2.5rem;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-num{font-size:2rem;font-weight:800;color:var(--white);letter-spacing:-0.03em;line-height:1}
+.stat-label{font-size:11px;color:var(--muted);margin-top:5px;letter-spacing:0.05em;text-transform:uppercase}
+
+/* UPLOAD */
+.upload-sec{background:var(--navy);padding:3rem 2.5rem 5rem}
+.upload-wrap{max-width:640px;margin:0 auto}
+.upload-card{background:rgba(255,255,255,0.03);border:1.5px dashed var(--border2);border-radius:20px;padding:3rem 2rem;text-align:center;cursor:pointer;transition:all 0.25s}
+.upload-card:hover{background:rgba(59,130,246,0.07);border-color:var(--blue-glow)}
+.upload-icon{width:64px;height:64px;background:rgba(59,130,246,0.12);border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:28px}
+.upload-card h3{font-size:17px;font-weight:600;color:var(--white);margin-bottom:8px}
+.coming-pill{display:inline-block;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.25);color:#FCD34D;font-size:11px;font-weight:600;padding:3px 12px;border-radius:20px;margin-bottom:12px}
+.upload-card p{font-size:13px;color:var(--muted);margin-bottom:1.25rem}
+.fmt-row{display:flex;gap:8px;justify-content:center;margin-bottom:1.25rem}
+.fmt{background:rgba(96,165,250,0.1);border:1px solid var(--border2);color:var(--blue-glow);font-size:11px;font-weight:600;padding:3px 10px;border-radius:6px}
+.btn-upload{background:var(--blue-light);color:white;border:none;padding:0.65rem 2rem;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;font-family:var(--font);transition:all 0.2s;box-shadow:0 0 20px rgba(59,130,246,0.3)}
+.btn-upload:hover{background:var(--blue)}
+
+/* TICKER */
+.ticker{background:rgba(15,31,61,0.6);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:0.9rem 0;overflow:hidden}
+.ticker-track{display:flex;animation:ticker 30s linear infinite;width:max-content}
+.tick{display:flex;align-items:center;gap:8px;padding:0 2rem;font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap;border-right:1px solid var(--border)}
+.tick span{color:var(--blue-glow)}
+
+/* SHARED */
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue-glow);margin-bottom:0.5rem}
+.sec-title{font-family:'Crimson Pro',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:600;color:var(--white);line-height:1.2;margin-bottom:0.5rem}
+.sec-sub{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:2.5rem;max-width:480px}
+
+/* ANALYSIS */
+.analysis{background:var(--navy2);padding:5rem 2.5rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.analysis-inner{max-width:980px;margin:0 auto}
+.analysis-grid{display:grid;grid-template-columns:1fr 1.45fr;gap:1.5rem;align-items:start}
+.score-panel{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.75rem}
+.score-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.25rem}
+.score-num{font-size:3.5rem;font-weight:800;color:var(--white);letter-spacing:-0.04em;line-height:1}
+.score-lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-top:4px}
+.risk-pill{background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.25);color:#FCA5A5;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px}
+.bar-bg{background:var(--hint);border-radius:6px;height:6px;overflow:hidden;margin-bottom:1.5rem}
+.bar-fill{height:100%;background:linear-gradient(90deg,#22C55E,#F59E0B,#EF4444);border-radius:6px;width:72%}
+.cats{display:flex;flex-direction:column;gap:11px}
+.cat{display:flex;align-items:center;gap:10px}
+.cat-label{font-size:12px;color:var(--muted);white-space:nowrap;min-width:90px}
+.cat-bar{flex:1;height:4px;background:var(--hint);border-radius:4px;overflow:hidden}
+.cat-fill{height:100%;border-radius:4px}
+.cat-val{font-size:12px;font-weight:600;min-width:28px;text-align:right}
+.rec{margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+.rec-lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px}
+.rec-text{font-size:13px;color:rgba(255,255,255,0.65);line-height:1.6}
+.clauses{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.5rem}
+.clauses-hdr{display:flex;justify-content:space-between;margin-bottom:1.25rem}
+.clauses-title{font-size:14px;font-weight:700;color:var(--white)}
+.clauses-count{font-size:12px;color:var(--muted)}
+.clause{display:flex;align-items:flex-start;gap:12px;padding:0.9rem 0;border-bottom:1px solid var(--border)}
+.clause:last-child{border-bottom:none;padding-bottom:0}
+.badge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;flex-shrink:0;margin-top:2px;letter-spacing:0.04em}
+.b-r{background:var(--red-bg);color:var(--red-text)}
+.b-y{background:var(--yellow-bg);color:var(--yellow-text)}
+.b-g{background:var(--green-bg);color:var(--green-text)}
+.c-title{font-size:13px;font-weight:600;color:var(--white)}
+.c-desc{font-size:12px;color:var(--muted);line-height:1.5;margin-top:2px}
+
+/* FEATURES */
+.features{background:var(--navy);padding:5rem 2.5rem;border-top:1px solid var(--border)}
+.features-inner{max-width:960px;margin:0 auto}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem;margin-top:2.5rem}
+.feat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;transition:border-color 0.2s}
+.feat:hover{border-color:var(--border2)}
+.feat-icon{width:42px;height:42px;background:rgba(59,130,246,0.1);border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:1rem}
+.feat-title{font-size:14px;font-weight:700;color:var(--white);margin-bottom:6px}
+.feat-desc{font-size:12px;color:var(--muted);line-height:1.65}
+
+/* RIGHTS */
+.rights{background:var(--navy2);padding:5rem 2.5rem;border-top:1px solid var(--border)}
+.rights-inner{max-width:960px;margin:0 auto}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:2rem}
+.pill{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:6px 16px;border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font);transition:all 0.2s}
+.pill.active,.pill:hover{background:var(--blue-light);border-color:var(--blue-light);color:white}
+.rights-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.right-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.25rem;transition:border-color 0.2s}
+.right-card:hover{border-color:var(--border2)}
+.right-icon{font-size:22px;margin-bottom:0.6rem}
+.right-cat{font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.right-val{font-size:15px;font-weight:700;color:var(--blue-glow);margin-bottom:4px}
+.right-note{font-size:12px;color:var(--muted);line-height:1.55}
+
+/* LETTER */
+.letter{background:var(--navy);padding:5rem 2.5rem;border-top:1px solid var(--border)}
+.letter-inner{max-width:860px;margin:0 auto}
+.issue-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.5rem}
+.issue-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:7px 16px;border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font);transition:all 0.2s}
+.issue-btn:hover,.issue-btn.active{background:var(--blue-light);border-color:var(--blue-light);color:white}
+.letter-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;font-size:14px;line-height:1.9;color:rgba(255,255,255,0.75);min-height:180px}
+.letter-btns{display:flex;gap:10px;margin-top:1.25rem;flex-wrap:wrap}
+.btn-lp{background:var(--blue-light);color:white;border:none;padding:0.6rem 1.5rem;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font);transition:all 0.2s}
+.btn-lp:hover{background:var(--blue)}
+.btn-lg{background:transparent;border:1px solid var(--hint);color:var(--muted);padding:0.6rem 1.5rem;border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font);transition:all 0.2s}
+.btn-lg:hover{border-color:var(--blue-glow);color:var(--white)}
+.copy-ok{display:none;font-size:12px;color:var(--green-text);margin-top:8px;align-items:center;gap:6px}
+.copy-ok.show{display:flex}
+
+/* PRICING */
+.pricing{background:var(--navy2);padding:5rem 2.5rem;border-top:1px solid var(--border)}
+.pricing-inner{max-width:880px;margin:0 auto;text-align:center}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem;text-align:left}
+.price-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem;position:relative;transition:border-color 0.2s}
+.price-card:hover{border-color:var(--border2)}
+.price-card.featured{border:1.5px solid var(--blue-light);background:var(--card2)}
+.pop-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--blue-light);color:white;font-size:10px;font-weight:700;padding:4px 14px;border-radius:20px;white-space:nowrap}
+.plan-tier{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem}
+.plan-price-row{display:flex;align-items:baseline;gap:4px;margin-bottom:0.25rem}
+.plan-price{font-size:2.8rem;font-weight:800;color:var(--white);letter-spacing:-0.03em}
+.plan-period{font-size:13px;color:var(--muted)}
+.plan-tagline{font-size:13px;color:var(--muted);margin-bottom:1.5rem}
+.plan-hr{border:none;border-top:1px solid var(--border);margin:1.25rem 0}
+.plan-feats{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:1.75rem}
+.plan-feats li{font-size:13px;color:rgba(255,255,255,0.6);display:flex;align-items:flex-start;gap:8px;line-height:1.4}
+.fc{color:var(--green);flex-shrink:0}
+.fx{color:var(--hint);flex-shrink:0}
+.plan-btn{width:100%;padding:0.7rem;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:var(--font);transition:all 0.2s}
+.pb-free{background:transparent;border:1px solid var(--border2);color:var(--blue-glow)}
+.pb-free:hover{background:rgba(59,130,246,0.1)}
+.pb-pro{background:var(--blue-light);border:none;color:white;box-shadow:0 0 22px rgba(59,130,246,0.4)}
+.pb-pro:hover{background:var(--blue)}
+.plan-note{font-size:11px;color:var(--muted);text-align:center;margin-top:8px}
+
+/* CTA */
+.cta{background:var(--navy);padding:5.5rem 2.5rem;text-align:center;position:relative;overflow:hidden;border-top:1px solid var(--border)}
+.cta::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(37,99,235,0.18) 0%,transparent 68%);pointer-events:none}
+.cta h2{font-family:'Crimson Pro',serif;font-size:clamp(2rem,4vw,3rem);color:var(--white);font-weight:600;margin-bottom:0.75rem;position:relative}
+.cta p{color:var(--muted);font-size:15px;margin-bottom:2rem;position:relative}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+
+/* FOOTER */
+footer{background:#060E1C;padding:2rem 2.5rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(96,165,250,0.08);flex-wrap:wrap;gap:1rem}
+.footer-logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--muted)}
+.footer-note{font-size:12px;color:rgba(255,255,255,0.22)}
+.footer-note span{color:var(--blue-glow)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><div class="logo-mark">🏠</div>LandlordLens</div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+  <div class="nav-cta">
+    <button class="btn-ghost" onclick="openForm()">Sign In</button>
+    <button class="btn-nav" onclick="openForm()">Join Waitlist</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge"><span class="badge-dot"></span>Coming Soon — Join the Waitlist</div>
+  <h1>Know Your Rights<br><em>Before You Sign</em></h1>
+  <p class="hero-sub">Upload your lease in 30 seconds. Our AI flags illegal clauses, explains your rights in plain English, and drafts dispute letters — so landlords can never take advantage of you again.</p>
+  <div class="hero-actions">
+    <button class="btn-hero" onclick="openForm()">Join the Waitlist — It's Free</button>
+    <button class="btn-outline" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">See How It Works</button>
+  </div>
+  <div class="trust">
+    <div class="trust-item"><span class="trust-check">✓</span> No credit card required</div>
+    <div class="trust-item"><span class="trust-check">✓</span> Free early access for waitlist</div>
+    <div class="trust-item"><span class="trust-check">✓</span> All 50 states covered</div>
+  </div>
+</div>
+
+<div class="wbar">
+  <div class="wbar-text">Be among the first renters to protect themselves with AI — <strong>join the waitlist today</strong></div>
+  <button class="btn-wbar" onclick="openForm()">Join Free — Takes 30 Seconds</button>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num">1 in 3</div><div class="stat-label">Leases Have Illegal Clauses</div></div>
+  <div class="stat"><div class="stat-num">$3.2B</div><div class="stat-label">Deposits Wrongly Withheld</div></div>
+  <div class="stat"><div class="stat-num">30s</div><div class="stat-label">Analysis Time</div></div>
+  <div class="stat"><div class="stat-num">50</div><div class="stat-label">States Covered</div></div>
+</div>
+
+<div class="upload-sec">
+  <div class="upload-wrap">
+    <div class="upload-card" onclick="openForm()">
+      <div class="upload-icon">📄</div>
+      <h3>AI Lease Analysis</h3>
+      <div class="coming-pill">Coming Soon — Join Waitlist for Early Access</div>
+      <p>Upload your lease and get an instant risk report, flagged clauses, and your state's tenant rights — all in 30 seconds.</p>
+      <div class="fmt-row">
+        <span class="fmt">PDF</span><span class="fmt">DOC</span><span class="fmt">DOCX</span><span class="fmt">Image</span>
+      </div>
+      <button class="btn-upload">Get Early Access</button>
+    </div>
+  </div>
+</div>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="tick">🏠 Non-refundable deposit clause — <span>ILLEGAL in 38 states</span></div>
+    <div class="tick">🔑 No-notice entry clause — <span>ILLEGAL in all 50 states</span></div>
+    <div class="tick">💸 $150/day late fee — <span>Likely UNENFORCEABLE</span></div>
+    <div class="tick">🛠️ Tenant-pays-all-repairs — <span>Violates habitability law</span></div>
+    <div class="tick">📋 Automatic lease renewal — <span>Requires 30-day notice</span></div>
+    <div class="tick">🚫 No-subletting clause — <span>May be UNENFORCEABLE</span></div>
+    <div class="tick">💰 Deposit withheld without itemization — <span>ILLEGAL in 44 states</span></div>
+    <div class="tick">🏠 Non-refundable deposit clause — <span>ILLEGAL in 38 states</span></div>
+    <div class="tick">🔑 No-notice entry clause — <span>ILLEGAL in all 50 states</span></div>
+    <div class="tick">💸 $150/day late fee — <span>Likely UNENFORCEABLE</span></div>
+    <div class="tick">🛠️ Tenant-pays-all-repairs — <span>Violates habitability law</span></div>
+    <div class="tick">📋 Automatic lease renewal — <span>Requires 30-day notice</span></div>
+    <div class="tick">🚫 No-subletting clause — <span>May be UNENFORCEABLE</span></div>
+    <div class="tick">💰 Deposit withheld without itemization — <span>ILLEGAL in 44 states</span></div>
+  </div>
+</div>
+
+<div class="analysis" id="how-it-works">
+  <div class="analysis-inner">
+    <div class="eyebrow">How It Works</div>
+    <div class="sec-title">See what your landlord<br>doesn't want you to know</div>
+    <div class="sec-sub">Every clause analyzed. Every risk flagged. Every illegal term explained in plain English.</div>
+    <div class="analysis-grid">
+      <div class="score-panel">
+        <div class="score-top">
+          <div><div class="score-num">72</div><div class="score-lbl">Risk Score</div></div>
+          <div class="risk-pill">HIGH RISK</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:11px;color:var(--muted)">Low</span><span style="font-size:11px;color:var(--muted)">High</span></div>
+        <div class="bar-bg"><div class="bar-fill"></div></div>
+        <div class="cats">
+          <div class="cat"><span class="cat-label">Illegal Clauses</span><div class="cat-bar"><div class="cat-fill" style="width:60%;background:#EF4444"></div></div><span class="cat-val" style="color:#FCA5A5">3</span></div>
+          <div class="cat"><span class="cat-label">Warnings</span><div class="cat-bar"><div class="cat-fill" style="width:80%;background:#F59E0B"></div></div><span class="cat-val" style="color:#FCD34D">4</span></div>
+          <div class="cat"><span class="cat-label">Clear Clauses</span><div class="cat-bar"><div class="cat-fill" style="width:95%;background:#22C55E"></div></div><span class="cat-val" style="color:#86EFAC">6</span></div>
+          <div class="cat"><span class="cat-label">Deposit Risk</span><div class="cat-bar"><div class="cat-fill" style="width:70%;background:var(--blue-light)"></div></div><span class="cat-val" style="color:var(--blue-glow)">High</span></div>
+        </div>
+        <div class="rec"><div class="rec-lbl">Recommended Action</div><div class="rec-text">Request 3 clause removals before signing. Generate a dispute letter for deposit terms.</div></div>
+      </div>
+      <div class="clauses">
+        <div class="clauses-hdr"><span class="clauses-title">Flagged Clauses</span><span class="clauses-count">7 total · 3 illegal</span></div>
+        <div class="clause"><span class="badge b-r">ILLEGAL</span><div><div class="c-title">Non-refundable security deposit</div><div class="c-desc">WA law requires all deposits to be refundable. Void under RCW 59.18.270.</div></div></div>
+        <div class="clause"><span class="badge b-r">ILLEGAL</span><div><div class="c-title">Landlord may enter without notice</div><div class="c-desc">RCW 59.18.150 requires 2 days written notice. Violates right to quiet enjoyment.</div></div></div>
+        <div class="clause"><span class="badge b-r">ILLEGAL</span><div><div class="c-title">Waiver of habitability rights</div><div class="c-desc">Tenants cannot waive the warranty of habitability — null by statute.</div></div></div>
+        <div class="clause"><span class="badge b-y">WARNING</span><div><div class="c-title">Late fee of $150 after 1 day</div><div class="c-desc">Courts often void fees exceeding $20 or 1.5% of monthly rent.</div></div></div>
+        <div class="clause"><span class="badge b-g">OK</span><div><div class="c-title">30-day move-out notice required</div><div class="c-desc">Standard and compliant with Washington state law.</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="features">
+  <div class="features-inner">
+    <div class="eyebrow">What You Get</div>
+    <div class="sec-title">Everything to protect<br>yourself as a renter</div>
+    <div class="feat-grid">
+      <div class="feat"><div class="feat-icon">🔍</div><div class="feat-title">Full Clause Analysis</div><div class="feat-desc">Every sentence reviewed against state statutes and flagged if illegal or risky.</div></div>
+      <div class="feat"><div class="feat-icon">⚖️</div><div class="feat-title">State Law Library</div><div class="feat-desc">Tenant protections for all 50 states — deposits, notice requirements, habitability.</div></div>
+      <div class="feat"><div class="feat-icon">✉️</div><div class="feat-title">Dispute Letters</div><div class="feat-desc">Pre-written letters for deposits, illegal entry, repairs, late fees, and eviction.</div></div>
+      <div class="feat"><div class="feat-icon">📊</div><div class="feat-title">Risk Score</div><div class="feat-desc">At-a-glance risk score so you know how dangerous your lease is before signing.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="rights">
+  <div class="rights-inner">
+    <div class="eyebrow">Rights by State</div>
+    <div class="sec-title">Your protections, by state</div>
+    <div class="sec-sub">Select your state to see what the law says about your rights as a tenant.</div>
+    <div class="pills">
+      <button class="pill active" onclick="setRights(this,'WA')">Washington</button>
+      <button class="pill" onclick="setRights(this,'CA')">California</button>
+      <button class="pill" onclick="setRights(this,'NY')">New York</button>
+      <button class="pill" onclick="setRights(this,'TX')">Texas</button>
+      <button class="pill" onclick="setRights(this,'FL')">Florida</button>
+    </div>
+    <div class="rights-grid">
+      <div class="right-card"><div class="right-icon">💰</div><div class="right-cat">Security Deposit</div><div class="right-val" id="r-dep">No statutory limit</div><div class="right-note" id="r-dep-n">Must be returned within 21 days with itemized deductions.</div></div>
+      <div class="right-card"><div class="right-icon">🔑</div><div class="right-cat">Entry Notice</div><div class="right-val" id="r-not">2 Days Written</div><div class="right-note" id="r-not-n">Landlord must notify you except in emergencies.</div></div>
+      <div class="right-card"><div class="right-icon">🏠</div><div class="right-cat">Habitability</div><div class="right-val" id="r-hab">Warranty of Habitability</div><div class="right-note" id="r-hab-n">Must maintain heat, water, and structural safety.</div></div>
+      <div class="right-card"><div class="right-icon">📋</div><div class="right-cat">Eviction Notice</div><div class="right-val" id="r-ev">3–20 Day Notice</div><div class="right-note" id="r-ev-n">Non-payment requires a 14-day cure notice.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="letter">
+  <div class="letter-inner">
+    <div class="eyebrow">Dispute Letter Generator</div>
+    <div class="sec-title">Pick your issue. Get your letter.</div>
+    <div class="sec-sub">Professionally drafted letters you can send today.</div>
+    <div class="issue-row">
+      <button class="issue-btn active" onclick="setLetter(this,'deposit')">Security Deposit</button>
+      <button class="issue-btn" onclick="setLetter(this,'entry')">Illegal Entry</button>
+      <button class="issue-btn" onclick="setLetter(this,'repairs')">Repair Request</button>
+      <button class="issue-btn" onclick="setLetter(this,'fee')">Unfair Late Fee</button>
+      <button class="issue-btn" onclick="setLetter(this,'eviction')">Wrongful Eviction</button>
+    </div>
+    <div class="letter-box" id="letter-box">Dear [Landlord Name],<br><br>I am writing to formally request the return of my security deposit of $[AMOUNT] for the property at [ADDRESS].<br><br>Under Washington State law (RCW 59.18.280), you are required to return my deposit within 21 days of move-out along with an itemized statement of deductions. As of [DATE], I have received neither.<br><br>Please return the full deposit within 7 days. Failure to do so may entitle me to double the deposit plus attorney fees under RCW 59.18.280(2).<br><br>Sincerely,<br>[Your Name]</div>
+    <div class="letter-btns">
+      <button class="btn-lp" onclick="copyLetter()">Copy Letter</button>
+      <button class="btn-lg" onclick="openForm()">Download PDF — Join Waitlist</button>
+      <button class="btn-lg" onclick="openForm()">Send via Email — Join Waitlist</button>
+    </div>
+    <div class="copy-ok" id="copy-ok">✓ Letter copied to clipboard!</div>
+  </div>
+</div>
+
+<div class="pricing" id="pricing">
+  <div class="pricing-inner">
+    <div class="eyebrow">Pricing</div>
+    <div class="sec-title">Simple pricing, launching soon</div>
+    <div class="sec-sub" style="margin:0 auto;max-width:420px">Join the waitlist now and lock in free early access before we go live.</div>
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="plan-tier">Free</div>
+        <div class="plan-price-row"><span class="plan-price">$0</span><span class="plan-period">/ forever</span></div>
+        <div class="plan-tagline">For occasional renters</div>
+        <hr class="plan-hr">
+        <ul class="plan-feats">
+          <li><span class="fc">✓</span>1 lease scan per month</li>
+          <li><span class="fc">✓</span>Basic clause flagging</li>
+          <li><span class="fc">✓</span>State rights overview</li>
+          <li><span class="fx">✗</span><span style="color:var(--hint)">Dispute letters</span></li>
+          <li><span class="fx">✗</span><span style="color:var(--hint)">Unlimited scans</span></li>
+        </ul>
+        <button class="plan-btn pb-free" onclick="openForm()">Join Waitlist — Free</button>
+        <div class="plan-note">Launching soon</div>
+      </div>
+      <div class="price-card featured">
+        <div class="pop-badge">Most Popular</div>
+        <div class="plan-tier">Pro</div>
+        <div class="plan-price-row"><span class="plan-price">$12</span><span class="plan-period">/ month</span></div>
+        <div class="plan-tagline">For active renters & movers</div>
+        <hr class="plan-hr">
+        <ul class="plan-feats">
+          <li><span class="fc">✓</span>Unlimited lease scans</li>
+          <li><span class="fc">✓</span>Full AI clause analysis</li>
+          <li><span class="fc">✓</span>All 50 states covered</li>
+          <li><span class="fc">✓</span>Dispute letter generator</li>
+          <li><span class="fc">✓</span>PDF export + email send</li>
+        </ul>
+        <button class="plan-btn pb-pro" onclick="openForm()">Get Early Access — Free</button>
+        <div class="plan-note" style="color:var(--blue-glow)">Waitlist = free Pro access at launch</div>
+      </div>
+      <div class="price-card">
+        <div class="plan-tier">Legal Shield</div>
+        <div class="plan-price-row"><span class="plan-price">$29</span><span class="plan-period">/ month</span></div>
+        <div class="plan-tagline">For disputes & court prep</div>
+        <hr class="plan-hr">
+        <ul class="plan-feats">
+          <li><span class="fc">✓</span>Everything in Pro</li>
+          <li><span class="fc">✓</span>Attorney letter review</li>
+          <li><span class="fc">✓</span>Court prep documents</li>
+          <li><span class="fc">✓</span>Priority support (24hr)</li>
+          <li><span class="fc">✓</span>Lease negotiation guide</li>
+        </ul>
+        <button class="plan-btn pb-free" onclick="openForm()">Join Waitlist</button>
+        <div class="plan-note">Launching soon</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cta">
+  <h2>Your home is worth protecting.</h2>
+  <p>Join the waitlist and be first to know when LandlordLens goes live.</p>
+  <div class="cta-btns">
+    <button class="btn-hero" onclick="openForm()">Join the Waitlist — It's Free</button>
+    <button class="btn-outline" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">View Pricing</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">🏠 LandlordLens</div>
+  <div class="footer-note">© 2026 <span>LandlordLens</span> · Not legal advice · Built for renters everywhere</div>
+</footer>
+
+<script>
+const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeqdUKvDOhVJ9pD6SvTQDzTFVl_417XxDwgJNbUe5Nh6qRdMA/viewform';
+function openForm(){ window.open(FORM_URL, '_blank'); }
+
+const letters={deposit:'Dear [Landlord Name],<br><br>I am writing to formally request the return of my security deposit of $[AMOUNT] for the property at [ADDRESS].<br><br>Under Washington State law (RCW 59.18.280), you are required to return my deposit within 21 days of move-out along with an itemized statement of deductions. As of [DATE], I have received neither.<br><br>Please return the full deposit within 7 days. Failure to do so may entitle me to double the deposit plus attorney fees under RCW 59.18.280(2).<br><br>Sincerely,<br>[Your Name]',entry:'Dear [Landlord Name],<br><br>I am writing regarding an unauthorized entry into my unit at [ADDRESS] on [DATE].<br><br>State law requires landlords to provide written notice before entering except in emergencies. No notice was provided, violating my right to quiet enjoyment.<br><br>Please confirm all future entries will comply with notice requirements.<br><br>Sincerely,<br>[Your Name]',repairs:'Dear [Landlord Name],<br><br>I am writing to request the following repairs at [ADDRESS]:<br><br>· [Issue 1]<br>· [Issue 2]<br><br>Under the warranty of habitability, you are legally required to maintain the unit in livable condition. Please arrange repairs within 14 days.<br><br>Sincerely,<br>[Your Name]',fee:'Dear [Landlord Name],<br><br>I am writing to dispute the late fee of $[AMOUNT] charged on [DATE] for [ADDRESS].<br><br>This fee exceeds what is legally permissible and constitutes an unenforceable penalty. Please remove this charge and confirm in writing within 7 days.<br><br>Sincerely,<br>[Your Name]',eviction:'Dear [Landlord Name],<br><br>I am writing to dispute the eviction notice issued on [DATE] for [ADDRESS].<br><br>This notice fails to comply with state law requirements. I intend to contest this eviction and assert all rights available to me as a tenant. Please withdraw this notice within 5 days.<br><br>Sincerely,<br>[Your Name]'};
+
+function setLetter(btn,type){document.querySelectorAll('.issue-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('letter-box').innerHTML=letters[type];document.getElementById('copy-ok').classList.remove('show')}
+function copyLetter(){const text=document.getElementById('letter-box').innerText;navigator.clipboard.writeText(text).then(()=>{document.getElementById('copy-ok').classList.add('show');setTimeout(()=>document.getElementById('copy-ok').classList.remove('show'),3000)}).catch(()=>alert('Copy this:\n\n'+text))}
+
+const rights={WA:{dep:'No statutory limit',depN:'Must be returned within 21 days with itemized deductions.',not:'2 Days Written',notN:'Landlord must notify you except in emergencies.',hab:'Warranty of Habitability',habN:'Must maintain heat, water, and structural safety.',ev:'3–20 Day Notice',evN:'Non-payment requires a 14-day cure notice.'},CA:{dep:'Max 2 months rent',depN:'Must be returned within 21 days of move-out.',not:'24 Hours Written',notN:'Civil Code Section 1954 applies.',hab:'Implied Warranty',habN:'Must keep unit livable and safe.',ev:'3-Day Notice',evN:'30-day notice for no-fault terminations.'},NY:{dep:'Max 1 month rent',depN:'Must be returned within 14 days of move-out.',not:'Reasonable Notice',notN:'Usually 24 hours is considered reasonable.',hab:'Warranty of Habitability',habN:'Strict standards enforced by Housing Court.',ev:'14-Day Notice',evN:'Required for non-payment of rent.'},TX:{dep:'No statutory limit',depN:'Must be returned within 30 days of move-out.',not:'Reasonable Notice',notN:'No specific statute; 24 hours is standard.',hab:'Basic Habitability',habN:'Must maintain basic livable conditions.',ev:'3-Day Notice',evN:'Required for non-payment of rent.'},FL:{dep:'No statutory limit',depN:'Must be returned within 15–60 days.',not:'12 Hours Notice',notN:'Required except in emergencies.',hab:'Warranty of Habitability',habN:'Must maintain premises in good repair.',ev:'3-Day Notice',evN:'7-day notice for lease violations.'}};
+function setRights(btn,s){document.querySelectorAll('.pill').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const r=rights[s];document.getElementById('r-dep').textContent=r.dep;document.getElementById('r-dep-n').textContent=r.depN;document.getElementById('r-not').textContent=r.not;document.getElementById('r-not-n').textContent=r.notN;document.getElementById('r-hab').textContent=r.hab;document.getElementById('r-hab-n').textContent=r.habN;document.getElementById('r-ev').textContent=r.ev;document.getElementById('r-ev-n').textContent=r.evN;}
+</script>
+</body>
+</html>
